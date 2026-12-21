@@ -1,144 +1,221 @@
 <!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FASTGO — Du học Hàn Quốc</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-950 text-white antialiased overflow-x-hidden flex flex-col min-h-svh">
-  <!-- Header Trắng Cân Đối -->
-<div id="site-header"></div>
-  <!-- Trang Sản phẩm: 5 ảnh tự trượt + 2 thẻ D2-6 & D4-1 nổi bật -->
-  <main id="products" class="relative flex-1 min-h-[calc(100svh-12.5rem)] overflow-hidden flex items-center justify-center py-14 lg:py-20">
-    <!-- Slider 5 ảnh -->
-    <div
-      id="sliderTrack"
-      class="absolute inset-0 flex transition-transform duration-700 ease-out will-change-transform"
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FASTGO — Du học Hàn Quốc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="bg-slate-950 text-white antialiased overflow-x-hidden flex flex-col min-h-svh"
+  >
+    <!-- Header Trắng Cân Đối -->
+    <div id="site-header"></div>
+    <!-- Trang Sản phẩm: 5 ảnh tự trượt + 2 thẻ D2-6 & D4-1 nổi bật -->
+    <main
+      id="products"
+      class="relative flex-1 min-h-[calc(100svh-12.5rem)] overflow-hidden flex items-center justify-center py-14 lg:py-20"
     >
-      <img src="./assets/slide-1.png" alt="Du học Hàn Quốc 1" class="w-full h-full object-cover shrink-0" />
-      <img src="./assets/slide-2.png" alt="Du học Hàn Quốc 2" class="w-full h-full object-cover shrink-0" />
-      <img src="./assets/slide-3.png" alt="Du học Hàn Quốc 3" class="w-full h-full object-cover shrink-0" />
-      <img src="./assets/slide-4.png" alt="Du học Hàn Quốc 4" class="w-full h-full object-cover shrink-0" />
-      <img src="./assets/slide-5.png" alt="Du học Hàn Quốc 5" class="w-full h-full object-cover shrink-0" />
-    </div>
-
-    <!-- Lớp phủ giúp nền cân bằng & nổi thẻ -->
-    <div class="absolute inset-0 bg-slate-950/45"></div>
-
-    <!-- Nội dung chính -->
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full my-auto">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-  <!-- Thẻ D2-6 -->
-        <a
-          href="./D2-6.html"
-          class="group relative min-h-[220px] sm:min-h-[250px] p-8 lg:p-10 rounded-2xl bg-black/20 backdrop-blur-[2px] border border-white/40 shadow-xl flex flex-col justify-between overflow-hidden hover:bg-[#0B2863]/45 hover:border-[#F37021] hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F37021]/60 transition-all duration-300"
-        >
-          <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F37021] via-amber-400 to-[#F37021]"></span>
-          <div class="flex items-center justify-between gap-3">
-            <span class="text-xs uppercase tracking-widest font-bold text-amber-300 bg-black/35 px-3 py-1 rounded-full">
-              Chương trình Visa
-            </span>
-            <span class="text-white drop-shadow group-hover:text-amber-300 group-hover:translate-x-1 transition-all text-lg font-bold">
-              →
-            </span>
-          </div>
-          <div class="mt-6">
-            <div class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-md">
-              D2-6
-            </div>
-            <p class="mt-2.5 text-base sm:text-lg text-white font-medium drop-shadow">
-              Du học trao đổi sinh viên
-            </p>
-          </div>
-        </a>
-
-        <!-- Thẻ D4-1 -->
-        <a
-          href="./D4-1.html"
-          class="group relative min-h-[220px] sm:min-h-[250px] p-8 lg:p-10 rounded-2xl bg-black/20 backdrop-blur-[2px] border border-white/40 shadow-xl flex flex-col justify-between overflow-hidden hover:bg-[#0B2863]/45 hover:border-[#F37021] hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F37021]/60 transition-all duration-300"
-        >
-          <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F37021] via-amber-400 to-[#F37021]"></span>
-          <div class="flex items-center justify-between gap-3">
-            <span class="text-xs uppercase tracking-widest font-bold text-amber-300 bg-black/35 px-3 py-1 rounded-full">
-              Chương trình Visa
-            </span>
-            <span class="text-white drop-shadow group-hover:text-amber-300 group-hover:translate-x-1 transition-all text-lg font-bold">
-              →
-            </span>
-          </div>
-          <div class="mt-6">
-            <div class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-md">
-              D4-1
-            </div>
-            <p class="mt-2.5 text-base sm:text-lg text-white font-medium drop-shadow">
-              Du học tiếng liên kết thực tập sinh
-            </p>
-          </div>
-        </a>
+      <!-- Slider 5 ảnh -->
+      <div
+        id="sliderTrack"
+        class="absolute inset-0 flex transition-transform duration-700 ease-out will-change-transform"
+      >
+        <img
+          src="./assets/slide-1.png"
+          alt="Du học Hàn Quốc 1"
+          class="w-full h-full object-cover shrink-0"
+        />
+        <img
+          src="./assets/slide-2.png"
+          alt="Du học Hàn Quốc 2"
+          class="w-full h-full object-cover shrink-0"
+        />
+        <img
+          src="./assets/slide-3.png"
+          alt="Du học Hàn Quốc 3"
+          class="w-full h-full object-cover shrink-0"
+        />
+        <img
+          src="./assets/slide-4.png"
+          alt="Du học Hàn Quốc 4"
+          class="w-full h-full object-cover shrink-0"
+        />
+        <img
+          src="./assets/slide-5.png"
+          alt="Du học Hàn Quốc 5"
+          class="w-full h-full object-cover shrink-0"
+        />
       </div>
 
-      <!-- Chấm chỉ báo 5 slide tách nhịp gọn -->
-      <div id="sliderDots" class="mt-9 flex items-center justify-center gap-2.5" aria-label="Vị trí ảnh">
-        <button type="button" data-index="0" class="h-2.5 w-7 rounded-full bg-[#F37021] transition-all" aria-label="Ảnh 1"></button>
-        <button type="button" data-index="1" class="h-2.5 w-2.5 rounded-full bg-white/60 hover:bg-white transition-all" aria-label="Ảnh 2"></button>
-        <button type="button" data-index="2" class="h-2.5 w-2.5 rounded-full bg-white/60 hover:bg-white transition-all" aria-label="Ảnh 3"></button>
-        <button type="button" data-index="3" class="h-2.5 w-2.5 rounded-full bg-white/60 hover:bg-white transition-all" aria-label="Ảnh 4"></button>
-        <button type="button" data-index="4" class="h-2.5 w-2.5 rounded-full bg-white/60 hover:bg-white transition-all" aria-label="Ảnh 5"></button>
+      <!-- Lớp phủ giúp nền cân bằng & nổi thẻ -->
+      <div class="absolute inset-0 bg-slate-950/45"></div>
+
+      <!-- Nội dung chính -->
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full my-auto">
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch"
+        >
+          <!-- Thẻ D2-6 -->
+          <a
+            href="./D2-6"
+            class="group relative min-h-[220px] sm:min-h-[250px] p-8 lg:p-10 rounded-2xl bg-black/20 backdrop-blur-[2px] border border-white/40 shadow-xl flex flex-col justify-between overflow-hidden hover:bg-[#0B2863]/45 hover:border-[#F37021] hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F37021]/60 transition-all duration-300"
+          >
+            <span
+              class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F37021] via-amber-400 to-[#F37021]"
+            ></span>
+            <div class="flex items-center justify-between gap-3">
+              <span
+                class="text-xs uppercase tracking-widest font-bold text-amber-300 bg-black/35 px-3 py-1 rounded-full"
+              >
+                Chương trình Visa
+              </span>
+              <span
+                class="text-white drop-shadow group-hover:text-amber-300 group-hover:translate-x-1 transition-all text-lg font-bold"
+              >
+                →
+              </span>
+            </div>
+            <div class="mt-6">
+              <div
+                class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-md"
+              >
+                D2-6
+              </div>
+              <p
+                class="mt-2.5 text-base sm:text-lg text-white font-medium drop-shadow"
+              >
+                Du học trao đổi sinh viên
+              </p>
+            </div>
+          </a>
+
+          <!-- Thẻ D4-1 -->
+          <a
+            href="./D4-1"
+            class="group relative min-h-[220px] sm:min-h-[250px] p-8 lg:p-10 rounded-2xl bg-black/20 backdrop-blur-[2px] border border-white/40 shadow-xl flex flex-col justify-between overflow-hidden hover:bg-[#0B2863]/45 hover:border-[#F37021] hover:-translate-y-1.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F37021]/60 transition-all duration-300"
+          >
+            <span
+              class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#F37021] via-amber-400 to-[#F37021]"
+            ></span>
+            <div class="flex items-center justify-between gap-3">
+              <span
+                class="text-xs uppercase tracking-widest font-bold text-amber-300 bg-black/35 px-3 py-1 rounded-full"
+              >
+                Chương trình Visa
+              </span>
+              <span
+                class="text-white drop-shadow group-hover:text-amber-300 group-hover:translate-x-1 transition-all text-lg font-bold"
+              >
+                →
+              </span>
+            </div>
+            <div class="mt-6">
+              <div
+                class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white drop-shadow-md"
+              >
+                D4-1
+              </div>
+              <p
+                class="mt-2.5 text-base sm:text-lg text-white font-medium drop-shadow"
+              >
+                Du học tiếng liên kết thực tập sinh
+              </p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Chấm chỉ báo 5 slide tách nhịp gọn -->
+        <div
+          id="sliderDots"
+          class="mt-9 flex items-center justify-center gap-2.5"
+          aria-label="Vị trí ảnh"
+        >
+          <button
+            type="button"
+            data-index="0"
+            class="h-2.5 w-7 rounded-full bg-[#F37021] transition-all"
+            aria-label="Ảnh 1"
+          ></button>
+          <button
+            type="button"
+            data-index="1"
+            class="h-2.5 w-2.5 rounded-full bg-white/60 hover:bg-white transition-all"
+            aria-label="Ảnh 2"
+          ></button>
+          <button
+            type="button"
+            data-index="2"
+            class="h-2.5 w-2.5 rounded-full bg-white/60 hover:bg-white transition-all"
+            aria-label="Ảnh 3"
+          ></button>
+          <button
+            type="button"
+            data-index="3"
+            class="h-2.5 w-2.5 rounded-full bg-white/60 hover:bg-white transition-all"
+            aria-label="Ảnh 4"
+          ></button>
+          <button
+            type="button"
+            data-index="4"
+            class="h-2.5 w-2.5 rounded-full bg-white/60 hover:bg-white transition-all"
+            aria-label="Ảnh 5"
+          ></button>
+        </div>
       </div>
-    </div>
-  </main>
-  <script>
-  (function () {
-    const track = document.getElementById('sliderTrack');
-    if (!track) return;
+    </main>
+    <script>
+      (function () {
+        const track = document.getElementById("sliderTrack");
+        if (!track) return;
 
-    const slides = track.querySelectorAll('img');
-    const dots = document.querySelectorAll('[data-slide], [data-slide-dot], #sliderDots button, #heroDots button');
-    if (!slides.length) return;
+        const slides = track.querySelectorAll("img");
+        const dots = document.querySelectorAll(
+          "[data-slide], [data-slide-dot], #sliderDots button, #heroDots button",
+        );
+        if (!slides.length) return;
 
-    let current = 0;
-    let timer = null;
+        let current = 0;
+        let timer = null;
 
-    function goToSlide(index) {
-      current = (index + slides.length) % slides.length;
-      track.style.transform = `translateX(-${current * 100}%)`;
+        function goToSlide(index) {
+          current = (index + slides.length) % slides.length;
+          track.style.transform = `translateX(-${current * 100}%)`;
 
-      dots.forEach((dot, i) => {
-        const active = i === current;
-        dot.classList.toggle('bg-[#F37021]', active);
-        dot.classList.toggle('w-6', active);
-        dot.classList.toggle('bg-white/60', !active);
-        dot.classList.toggle('w-2', !active);
-      });
-    }
+          dots.forEach((dot, i) => {
+            const active = i === current;
+            dot.classList.toggle("bg-[#F37021]", active);
+            dot.classList.toggle("w-6", active);
+            dot.classList.toggle("bg-white/60", !active);
+            dot.classList.toggle("w-2", !active);
+          });
+        }
 
-    function startAuto() {
-      stopAuto();
-      timer = setInterval(() => goToSlide(current + 1), 4000);
-    }
+        function startAuto() {
+          stopAuto();
+          timer = setInterval(() => goToSlide(current + 1), 4000);
+        }
 
-    function stopAuto() {
-      if (timer) clearInterval(timer);
-    }
+        function stopAuto() {
+          if (timer) clearInterval(timer);
+        }
 
-    dots.forEach((dot, i) => {
-      dot.addEventListener('click', () => {
-        goToSlide(i);
+        dots.forEach((dot, i) => {
+          dot.addEventListener("click", () => {
+            goToSlide(i);
+            startAuto();
+          });
+        });
+
+        goToSlide(0);
         startAuto();
-      });
-    });
+      })();
+    </script>
 
-    goToSlide(0);
-    startAuto();
-  })();
-</script>
+    <!-- Footer Cân Đối -->
+    <div id="site-footer"></div>
 
-  <!-- Footer Cân Đối -->
-  <div id="site-footer"></div>
-  
-<script src="./layout.js"></script>
-<script src="./popup.js"></script>
-</body>
-
+    <script src="./layout.js"></script>
+    <script src="./popup.js"></script>
+  </body>
 </html>

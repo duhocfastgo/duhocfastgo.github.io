@@ -1,349 +1,502 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Đối tác &amp; Liên kết — FASTGO</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --fastgo-navy: #0B2863;
-      --fastgo-orange: #F37021;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đối tác &amp; Liên kết — FASTGO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --fastgo-navy: #0b2863;
+        --fastgo-orange: #f37021;
+      }
 
-    /* 12 trường D2-6: reveal & hover */
-    .school-card {
-      opacity: 0;
-      transform: translateY(16px);
-      transition:
-        opacity 420ms ease,
-        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 220ms ease,
-        box-shadow 220ms ease;
-    }
-    .school-card.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .school-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--fastgo-navy);
-      box-shadow: 0 14px 30px -12px rgba(11, 40, 99, 0.22);
-    }
-    .school-card:hover .region-badge {
-      background-color: var(--fastgo-navy);
-      color: #ffffff;
-    }
+      /* 12 trường D2-6: reveal & hover */
+      .school-card {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity 420ms ease,
+          transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 220ms ease,
+          box-shadow 220ms ease;
+      }
+      .school-card.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .school-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--fastgo-navy);
+        box-shadow: 0 14px 30px -12px rgba(11, 40, 99, 0.22);
+      }
+      .school-card:hover .region-badge {
+        background-color: var(--fastgo-navy);
+        color: #ffffff;
+      }
 
-    /* Mạng lưới 100+ đối tác B2B: marquee 2 hàng ngược chiều + spotlight + mask */
-    .b2b-marquee {
-      overflow: hidden;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-      mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-    }
-    .b2b-track {
-      display: flex;
-      width: max-content;
-      gap: 16px;
-      will-change: transform;
-      animation: b2bLeft 34s linear infinite;
-    }
-    .b2b-track.reverse {
-      animation-name: b2bRight;
-    }
-    .b2b-marquee:hover .b2b-track {
-      animation-play-state: paused;
-    }
-    .b2b-card {
-      transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease;
-    }
-    .b2b-marquee:hover .b2b-card:not(:hover) {
-      opacity: 0.65;
-    }
-    .b2b-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--fastgo-orange);
-    }
+      /* Mạng lưới 100+ đối tác B2B: marquee 2 hàng ngược chiều + spotlight + mask */
+      .b2b-marquee {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(
+          to right,
+          transparent,
+          #000 7%,
+          #000 93%,
+          transparent
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          #000 7%,
+          #000 93%,
+          transparent
+        );
+      }
+      .b2b-track {
+        display: flex;
+        width: max-content;
+        gap: 16px;
+        will-change: transform;
+        animation: b2bLeft 34s linear infinite;
+      }
+      .b2b-track.reverse {
+        animation-name: b2bRight;
+      }
+      .b2b-marquee:hover .b2b-track {
+        animation-play-state: paused;
+      }
+      .b2b-card {
+        transition:
+          opacity 220ms ease,
+          transform 220ms ease,
+          border-color 220ms ease;
+      }
+      .b2b-marquee:hover .b2b-card:not(:hover) {
+        opacity: 0.65;
+      }
+      .b2b-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--fastgo-orange);
+      }
 
-    @keyframes b2bLeft {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-    @keyframes b2bRight {
-      from { transform: translateX(-50%); }
-      to { transform: translateX(0); }
-    }
+      @keyframes b2bLeft {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes b2bRight {
+        from {
+          transform: translateX(-50%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
 
-    @media (prefers-reduced-motion: reduce) {
-      .school-card { opacity: 1; transform: none; transition: none; }
-      .b2b-track { animation: none; }
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased">
-  <div id="site-header"></div>
+      @media (prefers-reduced-motion: reduce) {
+        .school-card {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .b2b-track {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased">
+    <div id="site-header"></div>
 
-  <main>
-    <!-- HERO (ĐÈ THẲNG LÊN ẢNH) -->
-    <section class="relative bg-slate-950 text-white py-16 lg:py-20 overflow-hidden">
-      <img
-        src="./assets/partners-hero.png"
-        alt="Hệ thống đối tác FASTGO"
-        class="absolute inset-0 w-full h-full object-cover opacity-100"
-        onerror="this.style.display='none'"
-      />
-      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-slate-950/15"></div>
+    <main>
+      <!-- HERO (ĐÈ THẲNG LÊN ẢNH) -->
+      <section
+        class="relative bg-slate-950 text-white py-16 lg:py-20 overflow-hidden"
+      >
+        <img
+          src="./assets/partners-hero.png"
+          alt="Hệ thống đối tác FASTGO"
+          class="absolute inset-0 w-full h-full object-cover opacity-100"
+          onerror="this.style.display = 'none'"
+        />
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-slate-950/15"
+        ></div>
 
-      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-        <span class="text-xs font-bold uppercase tracking-widest text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-          Hệ sinh thái liên kết quốc tế
-        </span>
-        <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
-          Đối tác trường Hàn Quốc &amp; mạng lưới tuyển sinh toàn quốc
-        </h1>
-        <p class="mt-4 text-white/95 max-w-2xl text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
-          FASTGO kết nối trực tiếp các chương trình <strong>D4-1</strong>, <strong>D2-6</strong> với hệ thống trường đại học, cao đẳng Hàn Quốc và hơn 100 đơn vị giáo dục tại Việt Nam.
-        </p>
-
-        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl">
-          <div class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]">
-            <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">12+</div>
-            <div class="text-xs text-white/85 mt-1">Trường liên kết D2-6</div>
-          </div>
-          <div class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]">
-            <div class="text-2xl sm:text-3xl font-extrabold text-amber-300" data-count-to="100" data-suffix="+">100+</div>
-            <div class="text-xs text-white/85 mt-1">Đối tác tuyển sinh B2B</div>
-          </div>
-          <div class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]">
-            <div class="text-2xl sm:text-3xl font-extrabold">50%</div>
-            <div class="text-xs text-white/85 mt-1">Ưu đãi học bổng Invoice tiêu biểu</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TIÊU ĐIỂM ĐẠI HỌC DAEDUK (D4-1) + VIDEO LẶP LIÊN TỤC -->
-    <section class="bg-white border-b border-slate-200 py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#F37021]">Đối tác tiêu điểm D4-1</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B2863]">Đại học Daeduk (Daejeon)</h2>
-          <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Lộ trình tham chiếu <strong>216 triệu</strong>, định hướng <strong>5 ngành</strong> trọng điểm, chính sách thưởng <strong>TOPIK 1</strong> và đồng hành hồ sơ trực tiếp từ FASTGO.
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+          >
+            Hệ sinh thái liên kết quốc tế
+          </span>
+          <h1
+            class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
+          >
+            Đối tác trường Hàn Quốc &amp; mạng lưới tuyển sinh toàn quốc
+          </h1>
+          <p
+            class="mt-4 text-white/95 max-w-2xl text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]"
+          >
+            FASTGO kết nối trực tiếp các chương trình <strong>D4-1</strong>,
+            <strong>D2-6</strong> với hệ thống trường đại học, cao đẳng Hàn Quốc
+            và hơn 100 đơn vị giáo dục tại Việt Nam.
           </p>
 
-          <ul class="mt-5 space-y-2 text-sm text-slate-700">
-            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#F37021]"></span> Khu vực: Daejeon, Hàn Quốc</li>
-            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#F37021]"></span> Phù hợp lộ trình D4-1 &amp; chuyển tiếp chuyên ngành</li>
-            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#F37021]"></span> Hỗ trợ tư vấn 1-1 cho học viên &amp; đối tác B2B</li>
-          </ul>
-
-          <div class="mt-6 flex flex-wrap gap-3">
-            <button
-              type="button"
-              data-open-popup
-              data-popup-tab="b2c"
-              class="px-5 py-3 rounded-lg bg-[#F37021] text-white font-bold text-sm hover:bg-[#d95f18] transition cursor-pointer"
-            >
-              Đăng ký tư vấn Daeduk
-            </button>
-            <a
-              href="./d4-1.html"
-              class="px-5 py-3 rounded-lg border border-slate-300 text-[#0B2863] font-bold text-sm hover:border-[#0B2863] transition"
-            >
-              Xem chi tiết D4-1
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7">
-          <div class="relative aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-lg">
-            <video
-              id="daedukVideo"
-              src="./assets/daeduk-intro.mp4"
-              poster="./assets/daeduk-poster.jpg"
-              autoplay
-              muted
-              loop
-              controls
-              preload="auto"
-              playsinline
-              class="w-full h-full object-cover"
-            ></video>
-            <button
-              type="button"
-              id="toggleVideoMute"
-              class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-lg bg-slate-950/75 text-white text-xs font-bold hover:bg-slate-950 transition cursor-pointer"
-            >
-              Bật tiếng
-            </button>
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl">
             <div
-              id="daedukVideoFallback"
-              class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-slate-900/95 text-white z-10"
+              class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]"
             >
-              <div class="text-sm font-bold text-amber-300">Chưa tìm thấy file video nội bộ</div>
-              <p class="mt-1 text-xs text-white/80 max-w-md">
-                Hãy đặt file vào <code class="px-1.5 py-0.5 rounded bg-white/10">./assets/daeduk-intro.mp4</code> (hoặc đổi thuộc tính <code class="px-1.5 py-0.5 rounded bg-white/10">src</code> của thẻ <code class="px-1.5 py-0.5 rounded bg-white/10">&lt;video&gt;</code>).
-              </p>
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-300">
+                12+
+              </div>
+              <div class="text-xs text-white/85 mt-1">Trường liên kết D2-6</div>
+            </div>
+            <div
+              class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]"
+            >
+              <div
+                class="text-2xl sm:text-3xl font-extrabold text-amber-300"
+                data-count-to="100"
+                data-suffix="+"
+              >
+                100+
+              </div>
+              <div class="text-xs text-white/85 mt-1">
+                Đối tác tuyển sinh B2B
+              </div>
+            </div>
+            <div
+              class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]"
+            >
+              <div class="text-2xl sm:text-3xl font-extrabold">50%</div>
+              <div class="text-xs text-white/85 mt-1">
+                Ưu đãi học bổng Invoice tiêu biểu
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 12 TRƯỜNG ĐỐI TÁC D2-6 -->
-    <section id="d26-partners" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-[#F37021]">Liên kết đa trường</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B2863]">12 trường đối tác chương trình D2-6</h2>
-          <p class="mt-1 text-sm text-slate-600">
-            Lọc nhanh theo khu vực hoặc tìm theo tên trường, ngành học. Mức phí Invoice đã áp dụng học bổng giảm 50%.
+      <!-- TIÊU ĐIỂM ĐẠI HỌC DAEDUK (D4-1) + VIDEO LẶP LIÊN TỤC -->
+      <section class="bg-white border-b border-slate-200 py-16">
+        <div
+          class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
+          <div class="lg:col-span-5">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-[#F37021]"
+              >Đối tác tiêu điểm D4-1</span
+            >
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B2863]">
+              Đại học Daeduk (Daejeon)
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Lộ trình tham chiếu <strong>216 triệu</strong>, định hướng
+              <strong>5 ngành</strong> trọng điểm, chính sách thưởng
+              <strong>TOPIK 1</strong> và đồng hành hồ sơ trực tiếp từ FASTGO.
+            </p>
+
+            <ul class="mt-5 space-y-2 text-sm text-slate-700">
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#F37021]"></span> Khu vực:
+                Daejeon, Hàn Quốc
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#F37021]"></span> Phù hợp
+                lộ trình D4-1 &amp; chuyển tiếp chuyên ngành
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#F37021]"></span> Hỗ trợ
+                tư vấn 1-1 cho học viên &amp; đối tác B2B
+              </li>
+            </ul>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button
+                type="button"
+                data-open-popup
+                data-popup-tab="b2c"
+                class="px-5 py-3 rounded-lg bg-[#F37021] text-white font-bold text-sm hover:bg-[#d95f18] transition cursor-pointer"
+              >
+                Đăng ký tư vấn Daeduk
+              </button>
+              <a
+                href="./D4-1"
+                class="px-5 py-3 rounded-lg border border-slate-300 text-[#0B2863] font-bold text-sm hover:border-[#0B2863] transition"
+              >
+                Xem chi tiết D4-1
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div
+              class="relative aspect-video rounded-2xl overflow-hidden bg-slate-950 border border-slate-200 shadow-lg"
+            >
+              <video
+                id="daedukVideo"
+                src="./assets/daeduk-intro.mp4"
+                poster="./assets/daeduk-poster.jpg"
+                autoplay
+                muted
+                loop
+                controls
+                preload="auto"
+                playsinline
+                class="w-full h-full object-cover"
+              ></video>
+              <button
+                type="button"
+                id="toggleVideoMute"
+                class="absolute top-3 right-3 z-20 px-3 py-1.5 rounded-lg bg-slate-950/75 text-white text-xs font-bold hover:bg-slate-950 transition cursor-pointer"
+              >
+                Bật tiếng
+              </button>
+              <div
+                id="daedukVideoFallback"
+                class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-slate-900/95 text-white z-10"
+              >
+                <div class="text-sm font-bold text-amber-300">
+                  Chưa tìm thấy file video nội bộ
+                </div>
+                <p class="mt-1 text-xs text-white/80 max-w-md">
+                  Hãy đặt file vào
+                  <code class="px-1.5 py-0.5 rounded bg-white/10"
+                    >./assets/daeduk-intro.mp4</code
+                  >
+                  (hoặc đổi thuộc tính
+                  <code class="px-1.5 py-0.5 rounded bg-white/10">src</code> của
+                  thẻ
+                  <code class="px-1.5 py-0.5 rounded bg-white/10"
+                    >&lt;video&gt;</code
+                  >).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 TRƯỜNG ĐỐI TÁC D2-6 -->
+      <section id="d26-partners" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
+          <div>
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-[#F37021]"
+              >Liên kết đa trường</span
+            >
+            <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B2863]">
+              12 trường đối tác chương trình D2-6
+            </h2>
+            <p class="mt-1 text-sm text-slate-600">
+              Lọc nhanh theo khu vực hoặc tìm theo tên trường, ngành học. Mức
+              phí Invoice đã áp dụng học bổng giảm 50%.
+            </p>
+          </div>
+          <a
+            href="./D2-6"
+            class="text-sm font-bold text-[#0B2863] hover:text-[#F37021] transition"
+          >
+            Xem tổng quan D2-6 →
+          </a>
+        </div>
+
+        <div class="mt-6 flex flex-col lg:flex-row gap-3">
+          <div class="relative flex-1">
+            <input
+              id="schoolSearch"
+              type="search"
+              placeholder="Tìm tên trường hoặc ngành học..."
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-[#0B2863]"
+            />
+          </div>
+          <div id="regionFilters" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div
+          id="schoolsGrid"
+          class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"
+        ></div>
+      </section>
+
+      <!-- MẠNG LƯỚI 100+ ĐỐI TÁC TUYỂN SINH B2B (LOGO-ONLY) -->
+      <section
+        id="b2bPartnersSection"
+        class="bg-white border-y border-slate-200 py-16"
+      >
+        <style>
+          #b2bPartnersSection .b2b-logo-marquee {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(
+              to right,
+              transparent,
+              #000 7%,
+              #000 93%,
+              transparent
+            );
+            mask-image: linear-gradient(
+              to right,
+              transparent,
+              #000 7%,
+              #000 93%,
+              transparent
+            );
+          }
+          #b2bPartnersSection .b2b-logo-track {
+            display: flex;
+            width: max-content;
+            gap: 16px;
+            will-change: transform;
+            animation: b2bLogoLeft 34s linear infinite;
+          }
+          #b2bPartnersSection .b2b-logo-track.reverse {
+            animation-name: b2bLogoRight;
+          }
+          #b2bPartnersSection .b2b-logo-marquee:hover .b2b-logo-track {
+            animation-play-state: paused;
+          }
+          #b2bPartnersSection .b2b-logo-card {
+            width: 196px;
+            height: 96px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition:
+              opacity 220ms ease,
+              transform 220ms ease,
+              border-color 220ms ease,
+              box-shadow 220ms ease;
+          }
+          #b2bPartnersSection
+            .b2b-logo-marquee:hover
+            .b2b-logo-card:not(:hover) {
+            opacity: 0.6;
+          }
+          #b2bPartnersSection .b2b-logo-card:hover {
+            transform: translateY(-3px);
+            border-color: #f37021;
+            background: #ffffff;
+            box-shadow: 0 12px 24px -12px rgba(11, 40, 99, 0.18);
+          }
+          #b2bPartnersSection .b2b-logo-card img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            opacity: 1;
+            transition:
+              transform 220ms ease,
+              opacity 220ms ease;
+          }
+          #b2bPartnersSection .b2b-logo-card:hover img {
+            transform: scale(1.04);
+            opacity: 1;
+          }
+          #b2bPartnersSection .b2b-logo-fallback {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0b2863;
+            letter-spacing: 0.04em;
+          }
+          @keyframes b2bLogoLeft {
+            from {
+              transform: translateX(0);
+            }
+            to {
+              transform: translateX(-50%);
+            }
+          }
+          @keyframes b2bLogoRight {
+            from {
+              transform: translateX(-50%);
+            }
+            to {
+              transform: translateX(0);
+            }
+          }
+        </style>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-[#F37021]"
+            >Hợp tác bền vững</span
+          >
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B2863]">
+            Mạng lưới <span data-count-to="100" data-suffix="+">100+</span> đối
+            tác tuyển sinh B2B
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+            FASTGO đồng hành cùng hơn 100 trung tâm, đơn vị tư vấn du học trải
+            dài từ Bắc — Trung — Nam với chính sách minh bạch và hỗ trợ hồ sơ
+            trọn gói.
           </p>
         </div>
-        <a href="./d2-6.html" class="text-sm font-bold text-[#0B2863] hover:text-[#F37021] transition">
-          Xem tổng quan D2-6 →
-        </a>
-      </div>
 
-      <div class="mt-6 flex flex-col lg:flex-row gap-3">
-        <div class="relative flex-1">
-          <input
-            id="schoolSearch"
-            type="search"
-            placeholder="Tìm tên trường hoặc ngành học..."
-            class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-[#0B2863]"
-          />
-        </div>
-        <div id="regionFilters" class="flex flex-wrap gap-2"></div>
-      </div>
+        <div id="b2bLogoMarqueeWrap" class="mt-8 space-y-4"></div>
 
-      <div id="schoolsGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- MẠNG LƯỚI 100+ ĐỐI TÁC TUYỂN SINH B2B (LOGO-ONLY) -->
-    <section id="b2bPartnersSection" class="bg-white border-y border-slate-200 py-16">
-      <style>
-        #b2bPartnersSection .b2b-logo-marquee {
-          overflow: hidden;
-          -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-        }
-        #b2bPartnersSection .b2b-logo-track {
-          display: flex;
-          width: max-content;
-          gap: 16px;
-          will-change: transform;
-          animation: b2bLogoLeft 34s linear infinite;
-        }
-        #b2bPartnersSection .b2b-logo-track.reverse {
-          animation-name: b2bLogoRight;
-        }
-        #b2bPartnersSection .b2b-logo-marquee:hover .b2b-logo-track {
-          animation-play-state: paused;
-        }
-        #b2bPartnersSection .b2b-logo-card {
-          width: 196px;
-          height: 96px;
-          padding: 14px 18px;
-          border-radius: 16px;
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
-          transition: opacity 220ms ease, transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-        }
-        #b2bPartnersSection .b2b-logo-marquee:hover .b2b-logo-card:not(:hover) {
-          opacity: 0.6;
-        }
-        #b2bPartnersSection .b2b-logo-card:hover {
-          transform: translateY(-3px);
-          border-color: #F37021;
-          background: #ffffff;
-          box-shadow: 0 12px 24px -12px rgba(11, 40, 99, 0.18);
-        }
-      #b2bPartnersSection .b2b-logo-card img {
-          max-width: 100%;
-          max-height: 100%;
-          object-fit: contain;
-          opacity: 1;
-          transition: transform 220ms ease, opacity 220ms ease;
-        }
-        #b2bPartnersSection .b2b-logo-card:hover img {
-          transform: scale(1.04);
-          opacity: 1;
-        }
-        #b2bPartnersSection .b2b-logo-fallback {
-          font-size: 14px;
-          font-weight: 800;
-          color: #0B2863;
-          letter-spacing: 0.04em;
-        }
-        @keyframes b2bLogoLeft {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-        @keyframes b2bLogoRight {
-          from { transform: translateX(-50%); }
-          to { transform: translateX(0); }
-        }
-      </style>
-
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#F37021]">Hợp tác bền vững</span>
-        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B2863]">
-          Mạng lưới <span data-count-to="100" data-suffix="+">100+</span> đối tác tuyển sinh B2B
-        </h2>
-        <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
-          FASTGO đồng hành cùng hơn 100 trung tâm, đơn vị tư vấn du học trải dài từ Bắc — Trung — Nam với chính sách minh bạch và hỗ trợ hồ sơ trọn gói.
-        </p>
-      </div>
-
-      <div id="b2bLogoMarqueeWrap" class="mt-8 space-y-4"></div>
-
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10">
-        <div class="p-6 rounded-2xl bg-[#0B2863] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <div class="font-extrabold text-lg">Hợp tác tuyển sinh cùng FASTGO (B2B)</div>
-            <p class="text-sm text-white/80">Nhận bảng chỉ tiêu D4-1 / D2-6, chính sách hoa hồng và quy trình xử lý hồ sơ.</p>
-          </div>
-          <button
-            type="button"
-            data-open-popup
-            data-popup-tab="b2b"
-            data-popup-target="b2b"
-            class="shrink-0 px-6 py-3 rounded-lg bg-[#F37021] text-white font-bold text-sm hover:bg-[#d95f18] transition cursor-pointer"
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10">
+          <div
+            class="p-6 rounded-2xl bg-[#0B2863] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
-            Đăng ký đối tác B2B
-          </button>
+            <div>
+              <div class="font-extrabold text-lg">
+                Hợp tác tuyển sinh cùng FASTGO (B2B)
+              </div>
+              <p class="text-sm text-white/80">
+                Nhận bảng chỉ tiêu D4-1 / D2-6, chính sách hoa hồng và quy trình
+                xử lý hồ sơ.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-open-popup
+              data-popup-tab="b2b"
+              data-popup-target="b2b"
+              class="shrink-0 px-6 py-3 rounded-lg bg-[#F37021] text-white font-bold text-sm hover:bg-[#d95f18] transition cursor-pointer"
+            >
+              Đăng ký đối tác B2B
+            </button>
+          </div>
         </div>
-      </div>
 
-      <script>
-        (function () {
-          const B2B_LOGOS = [
-            ['EHoldings', './assets/partners/eholdings.png'],
-            ['ICOGroup', './assets/partners/icogroup.png'],
-            ['Happy Home', './assets/partners/happy-home.png'],
-            ['Ocean Visa', './assets/partners/ocean-visa.png'],
-            ['Havico', './assets/partners/havico.png'],
-            ['HTC New', './assets/partners/htc-new.png'],
-            ['BIC Education', './assets/partners/bic-education.png'],
-            ['Đông Nam', './assets/partners/dong-nam.png'],
-            ['DYNAMIC', './assets/partners/dynamic.png'],
-            ['HIC Training', './assets/partners/hic-training.png'],
-          ];
+        <script>
+          (function () {
+            const B2B_LOGOS = [
+              ["EHoldings", "./assets/partners/eholdings.png"],
+              ["ICOGroup", "./assets/partners/icogroup.png"],
+              ["Happy Home", "./assets/partners/happy-home.png"],
+              ["Ocean Visa", "./assets/partners/ocean-visa.png"],
+              ["Havico", "./assets/partners/havico.png"],
+              ["HTC New", "./assets/partners/htc-new.png"],
+              ["BIC Education", "./assets/partners/bic-education.png"],
+              ["Đông Nam", "./assets/partners/dong-nam.png"],
+              ["DYNAMIC", "./assets/partners/dynamic.png"],
+              ["HIC Training", "./assets/partners/hic-training.png"],
+            ];
 
-          const getInitials = (name) =>
-            name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+            const getInitials = (name) =>
+              name
+                .split(/\s+/)
+                .slice(0, 2)
+                .map((w) => w[0])
+                .join("")
+                .toUpperCase();
 
-          const wrap = document.getElementById('b2bLogoMarqueeWrap');
-          if (!wrap) return;
+            const wrap = document.getElementById("b2bLogoMarqueeWrap");
+            if (!wrap) return;
 
-          const makeRow = (list, reverse) => {
-            const cardHtml = ([name, src]) => `
+            const makeRow = (list, reverse) => {
+              const cardHtml = ([name, src]) => `
               <div class="b2b-logo-card" title="${name}">
                 <img
                   src="${src}"
@@ -353,160 +506,251 @@
                 />
               </div>
             `;
-            const doubled = [...list, ...list].map(cardHtml).join('');
-            return `<div class="b2b-logo-marquee"><div class="b2b-logo-track ${reverse ? 'reverse' : ''}">${doubled}</div></div>`;
-          };
+              const doubled = [...list, ...list].map(cardHtml).join("");
+              return `<div class="b2b-logo-marquee"><div class="b2b-logo-track ${reverse ? "reverse" : ""}">${doubled}</div></div>`;
+            };
 
-          wrap.innerHTML = makeRow(B2B_LOGOS, false) + makeRow([...B2B_LOGOS].reverse(), true);
-        })();
-      </script>
-    </section>
-   
-  </main>
+            wrap.innerHTML =
+              makeRow(B2B_LOGOS, false) +
+              makeRow([...B2B_LOGOS].reverse(), true);
+          })();
+        </script>
+      </section>
+    </main>
 
-  <div id="site-footer"></div>
+    <div id="site-footer"></div>
 
-  <script src="./layout.js"></script>
-  <script src="./popup.js"></script>
-  <script>
-  (function () {
-    function switchPopupToB2B() {
-      const modal = document.querySelector('#consultModal, #registerModal, [data-consult-modal], .popup-modal');
-      const scope = modal || document;
+    <script src="./layout.js"></script>
+    <script src="./popup.js"></script>
+    <script>
+      (function () {
+        function switchPopupToB2B() {
+          const modal = document.querySelector(
+            "#consultModal, #registerModal, [data-consult-modal], .popup-modal",
+          );
+          const scope = modal || document;
 
-      // Thử các kiểu selector tab phổ biến trong popup.js
-      const b2bTab =
-        scope.querySelector('[data-tab="b2b"], [data-tab-target="b2b"], #tabB2B, #tab-b2b') ||
-        Array.from(scope.querySelectorAll('button, [role="tab"]')).find((el) =>
-          /đối tác|tuyển sinh|b2b/i.test(el.textContent || '')
-        );
+          // Thử các kiểu selector tab phổ biến trong popup.js
+          const b2bTab =
+            scope.querySelector(
+              '[data-tab="b2b"], [data-tab-target="b2b"], #tabB2B, #tab-b2b',
+            ) ||
+            Array.from(scope.querySelectorAll('button, [role="tab"]')).find(
+              (el) => /đối tác|tuyển sinh|b2b/i.test(el.textContent || ""),
+            );
 
-      if (b2bTab) {
-        b2bTab.click();
-        b2bTab.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    }
-
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-popup-target="b2b"], [data-popup-tab="b2b"]');
-      if (!btn) return;
-
-      // Đợi 1 nhịp để popup.js mở modal xong rồi mới chuyển sang tab Đối tác / Tuyển sinh
-      requestAnimationFrame(() => {
-        switchPopupToB2B();
-        setTimeout(switchPopupToB2B, 50);
-      });
-    });
-  })();
-</script>
-  <script>
-    (function () {
-      // 1. Video Daeduk tự chạy lặp liên tục + nút bật/tắt tiếng
-      const video = document.getElementById('daedukVideo');
-      const muteBtn = document.getElementById('toggleVideoMute');
-      const fallback = document.getElementById('daedukVideoFallback');
-
-      if (video) {
-        video.muted = true;
-        video.loop = true;
-        video.play().catch(() => {});
-
-        video.addEventListener('ended', () => {
-          video.currentTime = 0;
-          video.play().catch(() => {});
-        });
-
-        video.addEventListener('error', () => {
-          if (fallback) {
-            fallback.classList.remove('hidden');
-            fallback.classList.add('flex');
+          if (b2bTab) {
+            b2bTab.click();
+            b2bTab.dispatchEvent(new Event("change", { bubbles: true }));
           }
-          if (muteBtn) muteBtn.classList.add('hidden');
-        });
-      }
-
-      if (muteBtn && video) {
-        muteBtn.addEventListener('click', () => {
-          video.muted = !video.muted;
-          muteBtn.textContent = video.muted ? 'Bật tiếng' : 'Tắt tiếng';
-          if (!video.paused) video.play().catch(() => {});
-        });
-      }
-
-      // Hàm mở đúng Popup thiết kế chuẩn từ popup.js
-      function triggerStandardPopup(tab = 'b2c') {
-        if (typeof window.openFastgoPopup === 'function') {
-          window.openFastgoPopup(tab);
-          return;
         }
-        const triggerBtn = document.querySelector('header [data-open-popup], [data-open-popup]:not([data-school-consult])');
-        if (triggerBtn) triggerBtn.click();
-      }
 
-      // 2. Dữ liệu 12 trường D2-6
-      const SCHOOLS = [
-        { name: 'Đại học Daeduk', region: 'Daejeon', group: 'other', majors: 'Điện – điện tử, cơ khí, quản trị hành chính, ngôn ngữ Hàn', invoice: '2.750.000 KRW / 1 kỳ' },
-        { name: 'Đại học Busan Catholic', region: 'Busan', group: 'busan', majors: 'Phân phối & Marketing, Hàn Quốc học toàn cầu', invoice: '3.500.000 KRW / 1 kỳ' },
-        { name: 'Cao đẳng Daewon', region: 'Chungcheongbuk-do', group: 'other', majors: 'Chăm sóc sắc đẹp, kinh doanh thẩm mỹ, đầu bếp, điện – điện tử, cơ khí', invoice: '2.800.000 KRW / 1 kỳ' },
-        { name: 'Đại học Yeonsung', region: 'Gyeonggi-do', group: 'gyeonggi', majors: 'Quản trị kinh doanh, kỹ thuật điện và điện tử', invoice: '2.791.000 KRW / 1 kỳ' },
-        { name: 'Cao đẳng Ajou Motor', region: 'Chungcheongnam-do', group: 'other', majors: 'Công nghệ ô tô toàn cầu', invoice: '5.031.000 KRW / 1 năm' },
-        { name: 'Đại học Nữ Busan', region: 'Busan', group: 'busan', majors: 'Du lịch – Khách sạn, điều dưỡng, chăm sóc sắc đẹp', invoice: '2.800.000 KRW / 1 kỳ' },
-        { name: 'Đại học Y tế Dongnam', region: 'Gyeonggi-do', group: 'gyeonggi', majors: 'Chăm sóc sắc đẹp, quản lý y tế du lịch', invoice: '2.921.000 KRW / 1 kỳ' },
-        { name: 'Đại học Induk', region: 'Seoul', group: 'seoul-incheon', majors: 'Kỹ thuật cơ khí, quản lý tiếp thị & truyền thông', invoice: '2.530.000 KRW / 1 kỳ' },
-        { name: 'Đại học Catholic Kwandong', region: 'Gangwon-do', group: 'other', majors: 'Ẩm thực, phần mềm máy tính, AI', invoice: '3.295.500 KRW / 1 kỳ' },
-        { name: 'Đại học Nữ Kyungin', region: 'Incheon', group: 'seoul-incheon', majors: 'Chăm sóc sắc đẹp, du lịch, truyền thông', invoice: '2.480.000 KRW / 1 kỳ' },
-        { name: 'Đại học Osan', region: 'Gyeonggi-do', group: 'gyeonggi', majors: 'Kỹ thuật cơ khí, quản lý tiếp thị, quản lý khách sạn', invoice: '2.550.000 KRW / 1 kỳ' },
-        { name: 'Cao đẳng Suncheon Jeil', region: 'Jeollanam-do', group: 'other', majors: 'Cơ khí & ô tô, pha chế & ẩm thực, Multimedia, phúc lợi xã hội', invoice: '2.561.000 KRW / 1 kỳ' },
-      ];
+        document.addEventListener("click", (e) => {
+          const btn = e.target.closest(
+            '[data-popup-target="b2b"], [data-popup-tab="b2b"]',
+          );
+          if (!btn) return;
 
-      const REGIONS = [
-        { key: 'all', label: `Tất cả (${SCHOOLS.length})` },
-        { key: 'seoul-incheon', label: 'Seoul & Incheon' },
-        { key: 'gyeonggi', label: 'Gyeonggi-do' },
-        { key: 'busan', label: 'Busan' },
-        { key: 'other', label: 'Khu vực khác' },
-      ];
-
-      let activeRegion = 'all';
-      const regionWrap = document.getElementById('regionFilters');
-      const searchInput = document.getElementById('schoolSearch');
-      const schoolsGrid = document.getElementById('schoolsGrid');
-
-      function renderRegions() {
-        if (!regionWrap) return;
-        regionWrap.innerHTML = REGIONS.map((r) => {
-          const active = r.key === activeRegion;
-          return `<button type="button" data-region="${r.key}" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
-            active
-              ? 'bg-[#0B2863] text-white border-[#0B2863]'
-              : 'bg-white text-slate-700 border-slate-300 hover:border-[#0B2863]'
-          }">${r.label}</button>`;
-        }).join('');
-
-        regionWrap.querySelectorAll('[data-region]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeRegion = btn.dataset.region;
-            renderRegions();
-            renderSchools();
+          // Đợi 1 nhịp để popup.js mở modal xong rồi mới chuyển sang tab Đối tác / Tuyển sinh
+          requestAnimationFrame(() => {
+            switchPopupToB2B();
+            setTimeout(switchPopupToB2B, 50);
           });
         });
-      }
+      })();
+    </script>
+    <script>
+      (function () {
+        // 1. Video Daeduk tự chạy lặp liên tục + nút bật/tắt tiếng
+        const video = document.getElementById("daedukVideo");
+        const muteBtn = document.getElementById("toggleVideoMute");
+        const fallback = document.getElementById("daedukVideoFallback");
 
-      function renderSchools() {
-        if (!schoolsGrid) return;
-        const q = (searchInput?.value || '').trim().toLowerCase();
-        const filtered = SCHOOLS.filter((s) => {
-          const matchRegion = activeRegion === 'all' || s.group === activeRegion;
-          const matchQuery = !q || s.name.toLowerCase().includes(q) || s.majors.toLowerCase().includes(q) || s.region.toLowerCase().includes(q);
-          return matchRegion && matchQuery;
-        });
+        if (video) {
+          video.muted = true;
+          video.loop = true;
+          video.play().catch(() => {});
 
-        if (!filtered.length) {
-          schoolsGrid.innerHTML = '<div class="col-span-full p-8 text-center rounded-2xl bg-white border border-slate-200 text-sm text-slate-500">Không tìm thấy trường phù hợp với từ khóa.</div>';
-          return;
+          video.addEventListener("ended", () => {
+            video.currentTime = 0;
+            video.play().catch(() => {});
+          });
+
+          video.addEventListener("error", () => {
+            if (fallback) {
+              fallback.classList.remove("hidden");
+              fallback.classList.add("flex");
+            }
+            if (muteBtn) muteBtn.classList.add("hidden");
+          });
         }
 
-        schoolsGrid.innerHTML = filtered.map((s) => `
+        if (muteBtn && video) {
+          muteBtn.addEventListener("click", () => {
+            video.muted = !video.muted;
+            muteBtn.textContent = video.muted ? "Bật tiếng" : "Tắt tiếng";
+            if (!video.paused) video.play().catch(() => {});
+          });
+        }
+
+        // Hàm mở đúng Popup thiết kế chuẩn từ popup.js
+        function triggerStandardPopup(tab = "b2c") {
+          if (typeof window.openFastgoPopup === "function") {
+            window.openFastgoPopup(tab);
+            return;
+          }
+          const triggerBtn = document.querySelector(
+            "header [data-open-popup], [data-open-popup]:not([data-school-consult])",
+          );
+          if (triggerBtn) triggerBtn.click();
+        }
+
+        // 2. Dữ liệu 12 trường D2-6
+        const SCHOOLS = [
+          {
+            name: "Đại học Daeduk",
+            region: "Daejeon",
+            group: "other",
+            majors: "Điện – điện tử, cơ khí, quản trị hành chính, ngôn ngữ Hàn",
+            invoice: "2.750.000 KRW / 1 kỳ",
+          },
+          {
+            name: "Đại học Busan Catholic",
+            region: "Busan",
+            group: "busan",
+            majors: "Phân phối & Marketing, Hàn Quốc học toàn cầu",
+            invoice: "3.500.000 KRW / 1 kỳ",
+          },
+          {
+            name: "Cao đẳng Daewon",
+            region: "Chungcheongbuk-do",
+            group: "other",
+            majors:
+              "Chăm sóc sắc đẹp, kinh doanh thẩm mỹ, đầu bếp, điện – điện tử, cơ khí",
+            invoice: "2.800.000 KRW / 1 kỳ",
+          },
+          {
+            name: "Đại học Yeonsung",
+            region: "Gyeonggi-do",
+            group: "gyeonggi",
+            majors: "Quản trị kinh doanh, kỹ thuật điện và điện tử",
+            invoice: "2.791.000 KRW / 1 kỳ",
+          },
+          {
+            name: "Cao đẳng Ajou Motor",
+            region: "Chungcheongnam-do",
+            group: "other",
+            majors: "Công nghệ ô tô toàn cầu",
+            invoice: "5.031.000 KRW / 1 năm",
+          },
+          {
+            name: "Đại học Nữ Busan",
+            region: "Busan",
+            group: "busan",
+            majors: "Du lịch – Khách sạn, điều dưỡng, chăm sóc sắc đẹp",
+            invoice: "2.800.000 KRW / 1 kỳ",
+          },
+          {
+            name: "Đại học Y tế Dongnam",
+            region: "Gyeonggi-do",
+            group: "gyeonggi",
+            majors: "Chăm sóc sắc đẹp, quản lý y tế du lịch",
+            invoice: "2.921.000 KRW / 1 kỳ",
+          },
+          {
+            name: "Đại học Induk",
+            region: "Seoul",
+            group: "seoul-incheon",
+            majors: "Kỹ thuật cơ khí, quản lý tiếp thị & truyền thông",
+            invoice: "2.530.000 KRW / 1 kỳ",
+          },
+          {
+            name: "Đại học Catholic Kwandong",
+            region: "Gangwon-do",
+            group: "other",
+            majors: "Ẩm thực, phần mềm máy tính, AI",
+            invoice: "3.295.500 KRW / 1 kỳ",
+          },
+          {
+            name: "Đại học Nữ Kyungin",
+            region: "Incheon",
+            group: "seoul-incheon",
+            majors: "Chăm sóc sắc đẹp, du lịch, truyền thông",
+            invoice: "2.480.000 KRW / 1 kỳ",
+          },
+          {
+            name: "Đại học Osan",
+            region: "Gyeonggi-do",
+            group: "gyeonggi",
+            majors: "Kỹ thuật cơ khí, quản lý tiếp thị, quản lý khách sạn",
+            invoice: "2.550.000 KRW / 1 kỳ",
+          },
+          {
+            name: "Cao đẳng Suncheon Jeil",
+            region: "Jeollanam-do",
+            group: "other",
+            majors:
+              "Cơ khí & ô tô, pha chế & ẩm thực, Multimedia, phúc lợi xã hội",
+            invoice: "2.561.000 KRW / 1 kỳ",
+          },
+        ];
+
+        const REGIONS = [
+          { key: "all", label: `Tất cả (${SCHOOLS.length})` },
+          { key: "seoul-incheon", label: "Seoul & Incheon" },
+          { key: "gyeonggi", label: "Gyeonggi-do" },
+          { key: "busan", label: "Busan" },
+          { key: "other", label: "Khu vực khác" },
+        ];
+
+        let activeRegion = "all";
+        const regionWrap = document.getElementById("regionFilters");
+        const searchInput = document.getElementById("schoolSearch");
+        const schoolsGrid = document.getElementById("schoolsGrid");
+
+        function renderRegions() {
+          if (!regionWrap) return;
+          regionWrap.innerHTML = REGIONS.map((r) => {
+            const active = r.key === activeRegion;
+            return `<button type="button" data-region="${r.key}" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+              active
+                ? "bg-[#0B2863] text-white border-[#0B2863]"
+                : "bg-white text-slate-700 border-slate-300 hover:border-[#0B2863]"
+            }">${r.label}</button>`;
+          }).join("");
+
+          regionWrap.querySelectorAll("[data-region]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              activeRegion = btn.dataset.region;
+              renderRegions();
+              renderSchools();
+            });
+          });
+        }
+
+        function renderSchools() {
+          if (!schoolsGrid) return;
+          const q = (searchInput?.value || "").trim().toLowerCase();
+          const filtered = SCHOOLS.filter((s) => {
+            const matchRegion =
+              activeRegion === "all" || s.group === activeRegion;
+            const matchQuery =
+              !q ||
+              s.name.toLowerCase().includes(q) ||
+              s.majors.toLowerCase().includes(q) ||
+              s.region.toLowerCase().includes(q);
+            return matchRegion && matchQuery;
+          });
+
+          if (!filtered.length) {
+            schoolsGrid.innerHTML =
+              '<div class="col-span-full p-8 text-center rounded-2xl bg-white border border-slate-200 text-sm text-slate-500">Không tìm thấy trường phù hợp với từ khóa.</div>';
+            return;
+          }
+
+          schoolsGrid.innerHTML = filtered
+            .map(
+              (s) => `
           <article class="school-card p-5 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-3">
@@ -533,78 +777,88 @@
               </button>
             </div>
           </article>
-        `).join('');
+        `,
+            )
+            .join("");
 
-        // Stagger reveal
-        requestAnimationFrame(() => {
-          schoolsGrid.querySelectorAll('.school-card').forEach((card, i) => {
-            card.style.transitionDelay = `${Math.min(i * 45, 360)}ms`;
-            requestAnimationFrame(() => card.classList.add('is-visible'));
+          // Stagger reveal
+          requestAnimationFrame(() => {
+            schoolsGrid.querySelectorAll(".school-card").forEach((card, i) => {
+              card.style.transitionDelay = `${Math.min(i * 45, 360)}ms`;
+              requestAnimationFrame(() => card.classList.add("is-visible"));
+            });
           });
-        });
 
-        // Gọi đúng Popup thiết kế chuẩn của popup.js
-        schoolsGrid.querySelectorAll('[data-school-consult]').forEach((btn) => {
-          btn.addEventListener('click', () => triggerStandardPopup('b2c'));
-        });
-      }
+          // Gọi đúng Popup thiết kế chuẩn của popup.js
+          schoolsGrid
+            .querySelectorAll("[data-school-consult]")
+            .forEach((btn) => {
+              btn.addEventListener("click", () => triggerStandardPopup("b2c"));
+            });
+        }
 
-      searchInput?.addEventListener('input', renderSchools);
-      renderRegions();
-      renderSchools();
+        searchInput?.addEventListener("input", renderSchools);
+        renderRegions();
+        renderSchools();
 
-      // 3. Mạng lưới 100+ đối tác B2B — Marquee 2 hàng ngược chiều
-      const B2B_PARTNERS = [
-        ['EHoldings', 'Đối tác giáo dục'],
-        ['ICOGroup', 'Nơi tạo dựng tương lai'],
-        ['Happy Home', 'Nỗ lực - Đồng hành'],
-        ['Ocean Visa', 'Du học đích thực'],
-        ['Havico', 'Hành trình kỳ vọng'],
-        ['HTC New', 'Gửi niềm tin - Trao giá trị'],
-        ['BIC Education', 'Kết nối quốc tế'],
-        ['Đông Nam', 'Tư vấn du học'],
-        ['Sunrise Edu', 'Đồng hành học viên'],
-        ['Global Link', 'Hỗ trợ hồ sơ'],
-      ];
+        // 3. Mạng lưới 100+ đối tác B2B — Marquee 2 hàng ngược chiều
+        const B2B_PARTNERS = [
+          ["EHoldings", "Đối tác giáo dục"],
+          ["ICOGroup", "Nơi tạo dựng tương lai"],
+          ["Happy Home", "Nỗ lực - Đồng hành"],
+          ["Ocean Visa", "Du học đích thực"],
+          ["Havico", "Hành trình kỳ vọng"],
+          ["HTC New", "Gửi niềm tin - Trao giá trị"],
+          ["BIC Education", "Kết nối quốc tế"],
+          ["Đông Nam", "Tư vấn du học"],
+          ["Sunrise Edu", "Đồng hành học viên"],
+          ["Global Link", "Hỗ trợ hồ sơ"],
+        ];
 
-      const marqueeWrap = document.getElementById('b2bMarqueeWrap');
-      if (marqueeWrap) {
-        const makeRow = (list, reverse) => {
-          const cardHtml = (item) => `
+        const marqueeWrap = document.getElementById("b2bMarqueeWrap");
+        if (marqueeWrap) {
+          const makeRow = (list, reverse) => {
+            const cardHtml = (item) => `
             <div class="b2b-card shrink-0 w-64 px-6 py-5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
               <div class="text-lg font-extrabold text-[#0B2863]">${item[0]}</div>
               <div class="mt-1 text-xs text-slate-500">${item[1]}</div>
             </div>
           `;
-          const doubled = [...list, ...list].map(cardHtml).join('');
-          return `<div class="b2b-marquee"><div class="b2b-track ${reverse ? 'reverse' : ''}">${doubled}</div></div>`;
-        };
-        marqueeWrap.innerHTML = makeRow(B2B_PARTNERS, false) + makeRow([...B2B_PARTNERS].reverse(), true);
-      }
+            const doubled = [...list, ...list].map(cardHtml).join("");
+            return `<div class="b2b-marquee"><div class="b2b-track ${reverse ? "reverse" : ""}">${doubled}</div></div>`;
+          };
+          marqueeWrap.innerHTML =
+            makeRow(B2B_PARTNERS, false) +
+            makeRow([...B2B_PARTNERS].reverse(), true);
+        }
 
-      // 4. Count-up cho số liệu
-      const counters = document.querySelectorAll('[data-count-to]');
-      if (counters.length && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            const target = Number(el.dataset.countTo || 0);
-            const suffix = el.dataset.suffix || '';
-            const start = performance.now();
-            const duration = 900;
-            function step(now) {
-              const p = Math.min((now - start) / duration, 1);
-              el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-              if (p < 1) requestAnimationFrame(step);
-            }
-            requestAnimationFrame(step);
-            io.unobserve(el);
-          });
-        }, { threshold: 0.3 });
-        counters.forEach((el) => io.observe(el));
-      }
-    })();
-  </script>
-</body>
+        // 4. Count-up cho số liệu
+        const counters = document.querySelectorAll("[data-count-to]");
+        if (counters.length && "IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = Number(el.dataset.countTo || 0);
+                const suffix = el.dataset.suffix || "";
+                const start = performance.now();
+                const duration = 900;
+                function step(now) {
+                  const p = Math.min((now - start) / duration, 1);
+                  el.textContent =
+                    Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+                  if (p < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+                io.unobserve(el);
+              });
+            },
+            { threshold: 0.3 },
+          );
+          counters.forEach((el) => io.observe(el));
+        }
+      })();
+    </script>
+  </body>
 </html>

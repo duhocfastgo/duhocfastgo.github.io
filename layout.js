@@ -65,7 +65,7 @@
   const headerHTML = `
     <header class="sticky top-0 z-40 bg-white text-slate-900 border-b border-slate-200 shadow-sm">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-6">
-        <a href="./index.html" class="flex items-center shrink-0" aria-label="Trang chủ FASTGO">
+        <a href="./" class="flex items-center shrink-0" aria-label="Trang chủ FASTGO">
           <img src="./assets/logo-fastgo.jpg" alt="FASTGO" class="h-10 sm:h-11 w-auto object-contain" />
         </a>
 
