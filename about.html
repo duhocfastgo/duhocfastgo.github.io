@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Về chúng tôi — FASTGO Du học Hàn Quốc</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden flex flex-col min-h-svh">
+  <div id="site-header"></div>
+
+  <main id="mainContent" class="flex-1">
+  <!-- HERO -->
+    <section class="relative bg-slate-950 text-white py-16 lg:py-20 overflow-hidden">
+      <img
+        src="./assets/about-hero.png"
+        alt="FASTGO Hồ sơ năng lực"
+        class="absolute inset-0 w-full h-full object-cover opacity-100"
+        onerror="this.style.display='none'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/45 to-slate-950/15"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+          Hồ sơ năng lực FASTGO
+        </span>
+        <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+          Kết nối tri thức toàn cầu, kiến tạo tương lai cho thế hệ trẻ Việt Nam
+        </h1>
+        <p class="mt-4 text-white/95 max-w-2xl text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+          Công ty Cổ phần Tư vấn Du học Toàn cầu FASTGO — MST <strong>0110854188</strong>, GCN tư vấn du học số <strong>2654/GCN-SGDĐT</strong> do Sở GD&amp;ĐT Hà Nội cấp.
+        </p>
+
+        <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]">
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-300" data-count-to="1000" data-suffix="+">1.000+</div>
+            <div class="text-xs text-white/85 mt-1">Học viên bay thành công</div>
+          </div>
+          <div class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]">
+            <div class="text-2xl sm:text-3xl font-extrabold" data-count-to="100" data-suffix="+">100+</div>
+            <div class="text-xs text-white/85 mt-1">Đối tác doanh nghiệp</div>
+          </div>
+          <div class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]">
+            <div class="text-2xl sm:text-3xl font-extrabold" data-count-to="20" data-suffix="+">20+</div>
+            <div class="text-xs text-white/85 mt-1">Trường ĐH/CĐ Việt Nam</div>
+          </div>
+          <div class="p-4 rounded-xl bg-black/45 border border-white/25 backdrop-blur-[2px]">
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-300" data-count-to="15" data-suffix="+">15+</div>
+            <div class="text-xs text-white/85 mt-1">Trường ĐH/CĐ Hàn Quốc</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TẦM NHÌN - SỨ MỆNH - GIÁ TRỊ CỐT LÕI -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <div class="text-xs font-extrabold uppercase text-[#F37021]">Tầm nhìn</div>
+        <ul class="mt-3 space-y-2 text-sm text-slate-700">
+          <li>• Tiên phong phát triển nhân lực toàn cầu.</li>
+          <li>• Tạo dựng nền tảng thế hệ tương lai.</li>
+          <li>• Chìa khóa mở ra lộ trình học tập &amp; làm việc quốc tế.</li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+        <div class="text-xs font-extrabold uppercase text-[#0B2863]">Sứ mệnh</div>
+        <ul class="mt-3 space-y-2 text-sm text-slate-700">
+          <li>• Tư vấn du học minh bạch, hiệu quả.</li>
+          <li>• Phát triển nhân lực quốc tế vững tay nghề.</li>
+          <li>• Xây dựng mạng lưới đối tác đa chiều.</li>
+        </ul>
+      </div>
+      <div class="p-6 rounded-2xl bg-[#0B2863] text-white shadow-sm">
+        <div class="text-xs font-extrabold uppercase text-amber-300">Giá trị cốt lõi</div>
+        <p class="mt-3 text-sm text-white/90 leading-relaxed">
+          <strong>Chính trực</strong> — <strong>Trách nhiệm</strong> — <strong>Thực tiễn</strong>. Giữ đúng cam kết với học viên, phụ huynh và đối tác tuyển sinh.
+        </p>
+      </div>
+    </section>
+<!-- BAN LÃNH ĐẠO-->
+<section id="fastgoLeadersClean" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
+  <style>
+    #fastgoLeadersClean .leader-card {
+      transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+    }
+    #fastgoLeadersClean .leader-card:hover {
+      transform: translateY(-4px);
+      border-color: #0B2863;
+      box-shadow: 0 16px 32px -14px rgba(11, 40, 99, 0.2);
+    }
+    #fastgoLeadersClean .leader-frame img {
+      transition: transform 400ms ease;
+    }
+    #fastgoLeadersClean .leader-card:hover .leader-frame img {
+      transform: scale(1.04);
+    }
+  </style>
+
+  <div>
+    <span class="text-xs font-bold uppercase tracking-widest text-[#F37021]">Đội ngũ điều hành</span>
+    <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B2863]">Ban lãnh đạo FASTGO</h2>
+  </div>
+
+  <div id="fastgoLeadersGrid" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+  <script>
+    (function () {
+      const LEADERS = [
+        {
+          initials: 'BN',
+          name: 'Mr. Bùi Đình Nguyên',
+          role: 'Giám đốc vận hành',
+          bio: 'Cử nhân Kinh tế & Đầu tư (ĐH Kinh tế Quốc dân); phụ trách chính sách hợp tác & đào tạo quốc tế.',
+          src: './assets/leaders/nguyen.png',
+        },
+        {
+          initials: 'NT',
+          name: 'Mr. Nguyễn Trà Thu',
+          role: 'Chủ tịch Hội đồng Quản trị',
+          bio: 'Cử nhân Marketing (ĐH Kinh tế Quốc dân); cựu đại diện ĐH Suncheon Jeil tại Hà Nội.',
+          src: './assets/leaders/thu.png',
+        },
+        {
+          initials: 'TT',
+          name: 'Mr. Nguyễn Thu Trà',
+          role: 'Phó Tổng Giám đốc',
+          bio: 'Cử nhân Kế toán (ĐH Kinh tế Quốc dân); phụ trách quản lý & hồ sơ học viên.',
+          src: './assets/leaders/tra.png',
+        },
+      ];
+
+      const grid = document.getElementById('fastgoLeadersGrid');
+      if (!grid) return;
+
+      grid.innerHTML = LEADERS.map((p) => `
+        <article class="leader-card rounded-2xl bg-white border border-slate-200 p-5 flex flex-col">
+          <div class="leader-frame relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#0B2863] flex items-center justify-center">
+            <span class="text-3xl font-extrabold tracking-wider text-white select-none">${p.initials}</span>
+            <img
+              src="${p.src}"
+              alt="${p.name}"
+              loading="lazy"
+              class="absolute inset-0 w-full h-full object-cover object-top"
+              onload="this.previousElementSibling.style.display='none'"
+              onerror="this.remove()"
+            />
+          </div>
+          <h3 class="mt-5 text-lg font-extrabold text-[#0B2863]">${p.name}</h3>
+          <div class="mt-0.5 text-xs font-bold text-[#F37021]">${p.role}</div>
+          <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">${p.bio}</p>
+        </article>
+      `).join('');
+    })();
+  </script>
+</section>
+
+   <!-- THƯ VIỆN ẢNH THỰC TẾ (24 ẢNH PNG — 2 HÀNG CUỘN NGANG NGƯỢC CHIỀU) -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
+      <style>
+        .marquee { overflow: hidden; }
+        .marquee-track { display: flex; width: max-content; gap: 16px; }
+        .marquee-left { animation: mLeft 34s linear infinite; }
+        .marquee-right { animation: mRight 34s linear infinite; }
+        .marquee:hover .marquee-track { animation-play-state: paused; }
+        @keyframes mLeft {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        @keyframes mRight {
+          from { transform: translateX(-50%); }
+          to { transform: translateX(0); }
+        }
+      </style>
+
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#F37021]">Khoảnh khắc thực tế</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0B2863]">
+            Học viên, sân bay &amp; hoạt động hợp tác
+          </h2>
+        </div>
+
+        <div id="galleryFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="g-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#0B2863] text-white border border-[#0B2863] cursor-pointer">
+            Tất cả
+          </button>
+          <button type="button" data-filter="airport" class="g-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">
+            Sân bay &amp; Xuất cảnh
+          </button>
+          <button type="button" data-filter="students" class="g-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">
+            Học viên
+          </button>
+          <button type="button" data-filter="mou" class="g-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer">
+            MOU &amp; Hội thảo
+          </button>
+        </div>
+      </div>
+
+      <div id="galleryWrap" class="mt-8 space-y-4"></div>
+
+      <div class="mt-10 p-6 rounded-2xl bg-[#0B2863] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="font-extrabold text-lg">Cần hồ sơ năng lực bản đầy đủ hoặc tư vấn lộ trình?</div>
+          <p class="text-sm text-white/80">Đội ngũ FASTGO hỗ trợ cả học sinh/phụ huynh (B2C) và đơn vị tuyển sinh (B2B).</p>
+        </div>
+        <button
+          type="button"
+          data-open-popup
+          class="shrink-0 px-6 py-3 rounded-lg bg-[#F37021] text-white font-bold text-sm hover:bg-[#d95f18] transition cursor-pointer"
+        >
+          Nhận tư vấn chi tiết
+        </button>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+      <div class="relative max-w-4xl w-full">
+        <button
+          type="button"
+          id="closeLightbox"
+          class="mb-2 ml-auto block px-3.5 py-1.5 rounded-lg bg-white/15 text-white text-sm font-bold hover:bg-white/25 cursor-pointer"
+        >
+          Đóng ×
+        </button>
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[80vh] object-contain rounded-xl bg-black" />
+        <p id="lightboxCaption" class="mt-2 text-center text-sm text-white/90"></p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const cats = [
+          ['airport', 'Sân bay & Xuất cảnh', './assets/gallery/airport-'],
+          ['students', 'Học viên', './assets/gallery/student-'],
+          ['mou', 'MOU & Hội thảo', './assets/gallery/mou-'],
+        ];
+
+        const items = cats.flatMap(([cat, label, prefix]) =>
+          Array.from({ length: 8 }, (_, i) => {
+            const num = String(i + 1).padStart(2, '0');
+            return {
+              cat,
+              title: `${label} ${num}`,
+              src: `${prefix}${num}.png`,
+            };
+          })
+        );
+
+        const wrap = document.getElementById('galleryWrap');
+        const lb = document.getElementById('lightboxModal');
+        const lbImg = document.getElementById('lightboxImg');
+        const lbCap = document.getElementById('lightboxCaption');
+        const closeBtn = document.getElementById('closeLightbox');
+        const filterBtns = document.querySelectorAll('.g-filter');
+
+        if (!wrap) return;
+
+        const card = (x, isGrid = false) => `
+          <button
+            type="button"
+            data-src="${x.src}"
+            data-title="${x.title}"
+            class="gallery-card group relative ${isGrid ? 'w-full' : 'shrink-0 w-[268px]'} aspect-[4/3] rounded-xl overflow-hidden bg-slate-200 border border-slate-200 text-left cursor-pointer"
+          >
+            <img
+              src="${x.src}"
+              alt="${x.title}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              onerror="this.style.opacity='0.25'"
+            />
+            <span class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-slate-950/80 to-transparent text-white text-xs font-medium">
+              ${x.title}
+            </span>
+          </button>
+        `;
+
+        const marqueeRow = (list, dir) => `
+          <div class="marquee">
+            <div class="marquee-track ${dir}">
+              ${list.map((x) => card(x, false)).join('')}
+              ${list.map((x) => card(x, false)).join('')}
+            </div>
+          </div>
+        `;
+
+        function bindLightbox() {
+          wrap.querySelectorAll('.gallery-card').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (!lb || !lbImg || !lbCap) return;
+              lbImg.src = btn.dataset.src;
+              lbImg.alt = btn.dataset.title;
+              lbCap.textContent = btn.dataset.title;
+              lb.classList.remove('hidden');
+              lb.classList.add('flex');
+            });
+          });
+        }
+
+        function render(cat = 'all') {
+          if (cat === 'all') {
+            const mix = Array.from({ length: 8 }, (_, i) => [items[i], items[i + 8], items[i + 16]]).flat();
+            wrap.innerHTML =
+              marqueeRow(mix.slice(0, 12), 'marquee-left') +
+              marqueeRow(mix.slice(12, 24), 'marquee-right');
+          } else {
+            const list = items.filter((x) => x.cat === cat);
+            wrap.innerHTML = `<div class="grid grid-cols-2 md:grid-cols-4 gap-4">${list.map((x) => card(x, true)).join('')}</div>`;
+          }
+          bindLightbox();
+        }
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cat = btn.dataset.filter;
+            filterBtns.forEach((b) => {
+              const active = b.dataset.filter === cat;
+              b.className = active
+                ? 'g-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#0B2863] text-white border border-[#0B2863] cursor-pointer'
+                : 'g-filter px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer';
+            });
+            render(cat);
+          });
+        });
+
+        const closeLightbox = () => {
+          if (!lb) return;
+          lb.classList.add('hidden');
+          lb.classList.remove('flex');
+        };
+        closeBtn?.addEventListener('click', closeLightbox);
+        lb?.addEventListener('click', (e) => {
+          if (e.target === lb) closeLightbox();
+        });
+
+        render('all');
+      })();
+    </script>
+   
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="./layout.js"></script>
+  <script src="./popup.js"></script>
+</body>
+</html>
