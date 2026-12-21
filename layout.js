@@ -1,14 +1,32 @@
 (function () {
-  const currentPage = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const isHome = currentPage === '' || currentPage === 'index.html';
+  const currentPage = (
+    window.location.pathname.split("/").pop() || "index.html"
+  ).toLowerCase();
+  const isHome = currentPage === "" || currentPage === "index.html";
 
- const navItems = [
-    { key: 'products', label: 'Về Sản Phẩm', href: './index.html', match: ['', 'index.html', 'd2-6.html', 'd4-1.html'] },
-    { key: 'about', label: 'Về chúng tôi', href: './about.html', match: ['about.html'] },
-    { key: 'partners', label: 'Về Đối Tác', href: './partners.html', match: ['partners.html'] },
+  const navItems = [
+    {
+      key: "products",
+      label: "Về Sản Phẩm",
+      href: "./",
+      match: ["", "index.html", "d2-6", "d2-6.html", "d4-1", "d4-1.html"],
+    },
+    {
+      key: "about",
+      label: "Về chúng tôi",
+      href: "./about",
+      match: ["about", "about.html"],
+    },
+    {
+      key: "partners",
+      label: "Về Đối Tác",
+      href: "./partners",
+      match: ["partners", "partners.html"],
+    },
   ];
-  const activeCls = 'bg-[#0B2863]/10 text-[#0B2863] font-bold ring-1 ring-[#0B2863]/20';
-  const idleCls = 'text-slate-700 hover:bg-[#0B2863]/10 hover:text-[#0B2863]';
+  const activeCls =
+    "bg-[#0B2863]/10 text-[#0B2863] font-bold ring-1 ring-[#0B2863]/20";
+  const idleCls = "text-slate-700 hover:bg-[#0B2863]/10 hover:text-[#0B2863]";
 
   function renderDesktopNav() {
     return navItems
@@ -18,13 +36,13 @@
           <a
             href="${item.href}"
             data-nav-link="${item.key}"
-            ${active ? 'aria-current="page"' : ''}
+            ${active ? 'aria-current="page"' : ""}
             class="nav-link min-w-[122px] text-center whitespace-nowrap px-4 py-2.5 rounded-lg transition-all ${active ? activeCls : idleCls}"
           >
             ${item.label}
           </a>`;
       })
-      .join('');
+      .join("");
   }
 
   function renderMobileNav() {
@@ -35,13 +53,13 @@
           <a
             href="${item.href}"
             data-nav-link="${item.key}"
-            ${active ? 'aria-current="page"' : ''}
+            ${active ? 'aria-current="page"' : ""}
             class="nav-link block px-3 py-2.5 rounded-lg transition-colors ${active ? activeCls : idleCls}"
           >
             ${item.label}
           </a>`;
       })
-      .join('');
+      .join("");
   }
 
   const headerHTML = `
@@ -112,42 +130,54 @@
       </div>
     </footer>`;
 
-  const headerSlot = document.getElementById('site-header');
-  const footerSlot = document.getElementById('site-footer');
+  const headerSlot = document.getElementById("site-header");
+  const footerSlot = document.getElementById("site-footer");
   if (headerSlot) headerSlot.outerHTML = headerHTML;
   if (footerSlot) footerSlot.outerHTML = footerHTML;
 
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const mobileNav = document.getElementById('mobileNav');
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileNav = document.getElementById("mobileNav");
   if (mobileMenuBtn && mobileNav) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const isOpen = !mobileNav.classList.contains('hidden');
-      mobileNav.classList.toggle('hidden', isOpen);
-      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = !mobileNav.classList.contains("hidden");
+      mobileNav.classList.toggle("hidden", isOpen);
+      mobileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
     });
   }
 
   if (isHome) {
-    const navLinks = document.querySelectorAll('[data-nav-link]');
+    const navLinks = document.querySelectorAll("[data-nav-link]");
     function syncHashNav() {
-      const hashKey = (window.location.hash || '#products').replace('#', '');
+      const hashKey = (window.location.hash || "#products").replace("#", "");
       navLinks.forEach((link) => {
         const isMatch = link.dataset.navLink === hashKey;
         link.className = link.className
-          .split(' ')
-          .filter((c) => !['bg-[#0B2863]/10', 'text-[#0B2863]', 'font-bold', 'ring-1', 'ring-[#0B2863]/20', 'text-slate-700'].includes(c))
-          .join(' ');
-        link.classList.add(...(isMatch ? activeCls.split(' ') : ['text-slate-700']));
-        if (isMatch) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
+          .split(" ")
+          .filter(
+            (c) =>
+              ![
+                "bg-[#0B2863]/10",
+                "text-[#0B2863]",
+                "font-bold",
+                "ring-1",
+                "ring-[#0B2863]/20",
+                "text-slate-700",
+              ].includes(c),
+          )
+          .join(" ");
+        link.classList.add(
+          ...(isMatch ? activeCls.split(" ") : ["text-slate-700"]),
+        );
+        if (isMatch) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
       });
     }
-    window.addEventListener('hashchange', syncHashNav);
+    window.addEventListener("hashchange", syncHashNav);
     navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
+      link.addEventListener("click", () => {
         if (mobileNav) {
-          mobileNav.classList.add('hidden');
-          mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+          mobileNav.classList.add("hidden");
+          mobileMenuBtn?.setAttribute("aria-expanded", "false");
         }
       });
     });
